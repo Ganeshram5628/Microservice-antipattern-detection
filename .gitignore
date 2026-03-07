@@ -1,0 +1,12 @@
+# Ignore Virtual Environments
+venv/
+
+# Ignore AWS Security Keys (CRITICAL!)
+*.pem
+
+# Ignore logs and databases
+*.log
+*.db
+
+# Ignore generated forensic reports
+Forensic_Report_*.json

@@ -1,0 +1,31 @@
+{
+    "data": [
+        {
+            "traceID": "3b4f6b2e1a8",
+            "processes": {
+                "p1": {"serviceName": "frontend-web"},
+                "p2": {"serviceName": "customer-database"},
+                "p3": {"serviceName": "driver-dispatch"},
+                "p4": {"serviceName": "route-calculator"}
+            },
+            "spans": [
+                {
+                    "spanID": "s1", "processID": "p1", "operationName": "HTTP GET /dispatch",
+                    "duration": 850000, "startTime": 1600000000000, "references": []
+                },
+                {
+                    "spanID": "s2", "processID": "p2", "operationName": "SQL SELECT",
+                    "duration": 300000, "startTime": 1600000050000, "references": [{"refType": "CHILD_OF", "spanID": "s1"}]
+                },
+                {
+                    "spanID": "s3", "processID": "p3", "operationName": "Find Nearest",
+                    "duration": 500000, "startTime": 1600000100000, "references": [{"refType": "CHILD_OF", "spanID": "s1"}]
+                },
+                {
+                    "spanID": "s4", "processID": "p4", "operationName": "Calculate ETA",
+                    "duration": 1500000, "startTime": 1600000150000, "references": [{"refType": "CHILD_OF", "spanID": "s3"}]
+                }
+            ]
+        }
+    ]
+}
